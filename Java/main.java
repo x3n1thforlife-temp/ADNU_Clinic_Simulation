@@ -62,6 +62,7 @@ public class Main {
           line();
           System.out.println("Work in Progress");
           scanner.nextLine();
+          scanner.nextLine();
           break;
         case 2:
           clearScreen();
@@ -69,6 +70,7 @@ public class Main {
           emptySegment();
           line();
           System.out.println("Work in Progress");
+          scanner.nextLine();
           scanner.nextLine();
           break;
         case 3:
@@ -80,6 +82,7 @@ public class Main {
           emptySegment();
           line();
           System.out.println("ERROR: Wrong Input. Please try again.");
+          scanner.nextLine();
           scanner.nextLine();
           break;
       }
