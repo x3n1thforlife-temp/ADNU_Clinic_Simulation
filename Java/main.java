@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class Main {
   public static void line() {
-    for (int i = 0; i < 40; i++) System.out.println("-");
+    System.out.println("-".repeat(40));
   }
 
   public static void emptySegment() {
@@ -38,7 +38,7 @@ public class Main {
       emptySegment();
       tab();
       System.out.print("Options:");
-      fill(28);
+      fill(29);
       emptySegment();
       tab();
       System.out.print("[1] Administrator Login");
