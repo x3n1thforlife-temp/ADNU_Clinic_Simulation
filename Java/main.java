@@ -1,6 +1,30 @@
 import java.util.Scanner;
 
 public class Main {
+  public static void line() {
+    for (int i = 0; i < 40; i++) System.out.println("-");
+  }
+
+  public static void emptySegment() {
+    System.out.print("|");
+    for (int i = 0; i < 38; i++) System.out.print(" ");
+    System.out.println("|");
+  }
+
+  public static void tab() {
+    System.out.print("| ");
+  }
+
+  public static void fill(int space) {
+    for (int i = 0; i < space; i++) System.out.print(" ");
+    System.out.println("|");
+  }
+
+  public static void clearScreen() {
+    System.out.print("\033[H\033[2J");
+    System.out.flush();
+  }
+  
   public static void main(String[] args) {
     Scanner scanner = new Scanner(System.in);
     bool stop = false;
@@ -60,29 +84,5 @@ public class Main {
           break;
     } while (!stop);
     scanner.close();
-  }
-
-  public static void line() {
-    for (int i = 0; i < 40; i++) System.out.println("-");
-  }
-
-  public static void emptySegment() {
-    System.out.print("|");
-    for (int i = 0; i < 38; i++) System.out.print(" ");
-    System.out.println("|");
-  }
-
-  public static void tab() {
-    System.out.print("| ");
-  }
-
-  public static void fill(int space) {
-    for (int i = 0; i < space; i++) System.out.print(" ");
-    System.out.println("|");
-  }
-
-  public static void clearScreen() {
-    System.out.print("\033[H\033[2J");
-    System.out.flush();
   }
 }
