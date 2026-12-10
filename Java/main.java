@@ -27,7 +27,7 @@ public class Main {
   
   public static void main(String[] args) {
     Scanner scanner = new Scanner(System.in);
-    bool stop = false;
+    boolean stop = false;
     do {
       clearScreen();
       line();
@@ -82,6 +82,7 @@ public class Main {
           System.out.println("ERROR: Wrong Input. Please try again.");
           scanner.nextLine();
           break;
+      }
     } while (!stop);
     scanner.close();
   }
