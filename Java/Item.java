@@ -14,28 +14,12 @@ public class Item {
   public void setQty(int qty) {
     this.qty = qty;
   }
-}
-
-public class Paracetamol extends Item {
-  Paracetamol(double price, int qty) {
-    super(price, qty);
+  
+  public double getPrice() {
+    return price;
   }
-}
-
-public class BandAid extends Item {
-  BandAid(double price, int qty) {
-    super(price, qty);
-  }
-}
-
-public class FaceMask extends Item {
-  FaceMask(double price, int qty) {
-    super(price, qty);
-  }
-}
-
-public class SmallAlcoholSpray extends Item {
-  SmallAlcoholSpray(double price, int qty) {
-    super(price, qty);
+  
+  public int getQty() {
+    return qty;  
   }
 }
