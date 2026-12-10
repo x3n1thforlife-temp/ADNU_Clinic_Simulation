@@ -1,13 +1,19 @@
-public class Inpatient extends Person {
-    Inpatient(String name, String purpose, void status) {
-      super(name, purpose, status);
-    }
-}
+import java.util.ArrayList;
+import java.util.List;
 
-public class InpatientBed {
-    private int qtyBed;
+public class Inpatient extends Person {
+    private String status;
     
-    public int qtyOccupied(int input) {
-      return qtyBed - input;
+    public Inpatient(String name, String purpose, String status) {
+      super(name, purpose);
+      this.status = status;
+    }
+
+    public void setStatus(String status) {
+      this.status = status;
+    }
+    
+    public String getStatus() {
+        return status;
     }
 }
