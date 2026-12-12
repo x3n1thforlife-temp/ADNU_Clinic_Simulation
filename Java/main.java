@@ -1,6 +1,115 @@
+import java.time.LocalDate;
 import java.util.Scanner;
 
 public class Main {
+    public static void main(String[] args) {
+    Scanner scanner = new Scanner(System.in);
+    boolean stop = false;
+
+    do {
+      System.out.println();
+      printTitle("Ateneo Clinic Operations System");
+      System.out.println("Options:");
+      System.out.println("[1] Administrator Login");
+      System.out.println("[2] User Login");
+      System.out.println("[3] Exit");
+      System.out.print("Enter your choice: ");
+      int choice = scanner.nextInt();
+      switch (choice) {
+        case 1:
+          break;
+        case 2:
+          Logbook();
+          stop = true;
+          break;
+        case 3:
+          stop = true;
+          break;
+        default:
+          System.out.println("ERROR: Wrong Input. Please try again.");
+          break;
+      }
+    } while (!stop);
+    scanner.close();
+  }
+
+  private static void Logbook() {
+    Scanner logscanner = new Scanner(System.in);
+
+    System.out.println("\n--- LOGBOOK ---");
+    System.out.print("Enter visitor name: ");
+    String name = logscanner.nextLine();
+
+    int choice;
+    String purpose = "";
+
+    do {
+      System.out.println("Enter purpose of visit: ");
+      System.out.println("Options:");
+      System.out.println("[1] Purchase");
+      System.out.println("[2] Checkup");
+      System.out.println("[3] Inpatient");
+      System.out.println("[4] Other");
+      System.out.print("Enter your choice: ");
+
+      choice = logscanner.nextInt();
+      
+      switch (choice) {
+        case 1:
+          purpose = "Purchase";
+          break;
+        case 2:
+          purpose = "Checkup";
+          break;
+        case 3:
+          purpose = "Inpatient";
+          break;
+        case 4:
+          System.out.print("Indicate the purpose of visit: ");
+          purpose = logscanner.nextLine();
+          // Just stops the program i think
+          // not part of the scope
+          break;
+        default:
+          System.out.println("ERROR: Wrong Input. Please try again.");
+          break;
+      }
+    } while (choice < 1 || choice > 4);
+
+    System.out.println("\nVisitor successfully registered!");
+
+    switch (choice) {
+      case 1:
+          // Purchase();
+          break;
+      case 2:
+          // Checkup();
+          break;
+      case 3:
+          // Inpatient(name);
+          break;
+      default:
+          break;
+    }
+  }
+
+  private static void Purchase() {
+  }
+
+  private static void Checkup() {
+  }
+
+  private static void Inpatient(String patientName) {
+
+  }
+
+  private static void printTitle(String title) {
+    System.out.println("\n================================");
+    System.out.println(title);
+    System.out.println("================================");
+  }
+
+
   public static void line() {
     System.out.println("-".repeat(40));
   }
@@ -24,69 +133,8 @@ public class Main {
     System.out.print("\033[H\033[2J");
     System.out.flush();
   }
-  
-  public static void main(String[] args) {
-    Scanner scanner = new Scanner(System.in);
-    boolean stop = false;
-    do {
-      clearScreen();
-      line();
-      emptySegment();
-      tab();
-      System.out.print("Ateneo Clinic Operations System");
-      fill(6);
-      emptySegment();
-      tab();
-      System.out.print("Options:");
-      fill(29);
-      emptySegment();
-      tab();
-      System.out.print("[1] Administrator Login");
-      fill(14);
-      tab();
-      System.out.print("[2] User Login");
-      fill(23);
-      tab();
-      System.out.print("[3] Exit");
-      fill(29);
-      emptySegment();
-      line();
-      System.out.println();
-      System.out.print("Enter your choice: ");
-      int choice = scanner.nextInt();
-      switch (choice) {
-        case 1:
-          clearScreen();
-          line();
-          emptySegment();
-          line();
-          System.out.println("Work in Progress");
-          scanner.nextLine();
-          scanner.nextLine();
-          break;
-        case 2:
-          clearScreen();
-          line();
-          emptySegment();
-          line();
-          System.out.println("Work in Progress");
-          scanner.nextLine();
-          scanner.nextLine();
-          break;
-        case 3:
-          stop = true;
-          break;
-        default:
-          clearScreen();
-          line();
-          emptySegment();
-          line();
-          System.out.println("ERROR: Wrong Input. Please try again.");
-          scanner.nextLine();
-          scanner.nextLine();
-          break;
-      }
-    } while (!stop);
-    scanner.close();
-  }
+
+
+
+
 }
