@@ -34,6 +34,8 @@ public class Main {
   }
 
   private static void Logbook() {
+    Logbook logbook = new Logbook("", "", "");
+
     Scanner logscanner = new Scanner(System.in);
 
     System.out.println("\n--- LOGBOOK ---");
@@ -53,6 +55,7 @@ public class Main {
       System.out.print("Enter your choice: ");
 
       choice = logscanner.nextInt();
+      logscanner.nextLine();
       
       switch (choice) {
         case 1:
@@ -76,7 +79,14 @@ public class Main {
       }
     } while (choice < 1 || choice > 4);
 
-    System.out.println("\nVisitor successfully registered!");
+    Visitor visitor = new Visitor(name, purpose);
+
+    System.out.println("\n\nVisitor successfully registered!");
+
+    logbook.registerDate(LocalDate.now().toString());
+    logbook.addPerson(visitor);
+    
+    logbook.displayPersons();
 
     switch (choice) {
       case 1:

@@ -7,11 +7,11 @@ public class Person {
       this.purpose = purpose;
     }
 
-    public void name(){
-      String name = name.registerName;
+    public String name(){
+      return name;
     }
 
-    public void purpose(){
-      String purpose = purpose.registerPurpose;
+    public String purpose(){
+      return purpose;
     }
 }
