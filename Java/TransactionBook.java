@@ -41,4 +41,30 @@ public class TransactionBook {
       
       return total;
   }
+
+  public boolean purchase(Item item, int quantity) 
+  {
+    if (quantity <= 0 || quantity > item.getQty()) 
+    {
+        return false;
+    }
+
+    item.reduceQty(quantity);
+    items.add(item);
+
+    totalQty += quantity;
+    totalAmount += item.getPrice() * quantity;
+
+    return true;
+  }
+
+  public int totalQty()
+  {
+    return totalQty;
+  }
+  
+  public double totalAmount()
+  {
+    return totalAmount;
+  }
 }

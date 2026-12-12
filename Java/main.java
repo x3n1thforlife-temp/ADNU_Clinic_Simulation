@@ -90,7 +90,7 @@ public class Main {
 
     switch (choice) {
       case 1:
-          // Purchase();
+          Purchase();
           break;
       case 2:
           // Checkup();
@@ -101,9 +101,79 @@ public class Main {
       default:
           break;
     }
+    logscanner.close();
   }
 
   private static void Purchase() {
+    TransactionBook transactions = new TransactionBook(0, 0.0);
+
+    Paracetamol paracetamol = new Paracetamol(2.00, 100);
+    BandAid bandAid = new BandAid(5.00, 50);
+    FaceMask faceMask = new FaceMask(10.00, 100);
+    SmallAlcoholSpray alcohol = new SmallAlcoholSpray(35.00, 20);
+
+    Scanner purscanner = new Scanner(System.in);
+
+    Item selectedItem = null;
+    int itemChoice;
+    int quantity;
+    String itemName = "";
+
+    do {
+      System.out.println("\n--- TRANSACTION BOOK ---");
+
+      System.out.println("1. Paracetamol - P2.00");
+      System.out.println("2. Band-Aid - P5.00");
+      System.out.println("3. Face Mask - P10.00");
+      System.out.println("4. Small Alcohol Spray - P35.00");
+
+      System.out.print("Select an item: ");
+      itemChoice = purscanner.nextInt();
+
+      System.out.print("Enter quantity: ");
+      quantity = purscanner.nextInt();
+      purscanner.nextLine();
+
+      switch (itemChoice) {
+          case 1:
+              selectedItem = paracetamol;
+              itemName = "Paracetamol";
+              break;
+          case 2:
+              selectedItem = bandAid;
+              itemName = "Band-Aid";
+              break;
+          case 3:
+              selectedItem = faceMask;
+              itemName = "Face Mask";
+              break;
+          case 4:
+              selectedItem = alcohol;
+              itemName = "Small Alcohol Spray";
+              break;
+          default:
+              System.out.println("Invalid item selection.");
+      }
+
+    } while (itemChoice < 1 || itemChoice > 4);
+  
+    if (transactions.purchase(selectedItem, quantity)) 
+    {
+        System.out.println("\nPurchase successful!");
+        System.out.println("Item: " + itemName);
+        System.out.println("Quantity: " + quantity);
+        System.out.printf("Amount: P%.2f%n", selectedItem.getPrice() * quantity);
+    } 
+    else 
+    {
+        System.out.println("Invalid quantity or insufficient stock.");
+    }
+
+    System.out.println("\n--- TRANSACTION SUMMARY ---");
+    System.out.println("Total Quantity: " + transactions.totalQty());
+    System.out.printf("Total Amount: P%.2f%n", transactions.totalAmount());
+
+    purscanner.close();
   }
 
   private static void Checkup() {

@@ -22,4 +22,9 @@ public class Item {
   public int getQty() {
     return qty;  
   }
+
+  public void reduceQty(int amount)
+  {
+    qty -= amount;
+  }
 }
