@@ -13,6 +13,10 @@ public class InpatientBed {
     public int qtyOccupied() {
         return inpatients.size();
     }
+
+    public int qtyBed() {
+        return qtyBed;
+    }
     
     public int qtyOccupied(int input) {
       return qtyBed - inpatients.size();

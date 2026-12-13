@@ -1,5 +1,5 @@
 public class Physician extends Person {
-    Physician(String name, String purpose) {
+    public Physician(String name, String purpose) {
       super(name, purpose);
     }
 }

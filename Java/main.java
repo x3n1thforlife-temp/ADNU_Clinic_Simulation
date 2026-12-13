@@ -96,7 +96,7 @@ public class Main {
           // Checkup();
           break;
       case 3:
-          // Inpatient(name);
+          Inpatient(name);
           break;
       default:
           break;
@@ -180,7 +180,32 @@ public class Main {
   }
 
   private static void Inpatient(String patientName) {
+    InpatientBed beds = new InpatientBed(3);
 
+    Scanner patscanner = new Scanner(System.in);
+
+    System.out.println("\n--- INPATIENT ---");
+
+    System.out.print("Enter purpose: ");
+    String patientPurpose = patscanner.nextLine();
+
+    Inpatient patient = new Inpatient(patientName, patientPurpose,"Admitted");
+
+    int previousOccupied = beds.qtyOccupied();
+
+    beds.addInpatient(patient);
+
+    if (beds.qtyOccupied() > previousOccupied) 
+    {
+        System.out.println("Patient successfully admitted!");
+    }
+
+    System.out.println("\n--- BED STATUS ---");
+    System.out.println("Total Beds: " + beds.qtyBed());
+    System.out.println("Occupied Beds: " + beds.qtyOccupied());
+    System.out.println("Available Beds: " + (beds.qtyBed() - beds.qtyOccupied()));
+
+    patscanner.close();
   }
 
   private static void printTitle(String title) {
@@ -213,8 +238,5 @@ public class Main {
     System.out.print("\033[H\033[2J");
     System.out.flush();
   }
-
-
-
 
 }
