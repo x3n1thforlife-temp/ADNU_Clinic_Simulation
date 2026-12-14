@@ -12,4 +12,4 @@ Here are some of the functions:
 
 The code is ready for use, so better get going!
 
-> Yet I don't usually make programs, I have the expertise to do such things, for I am a responsible citizen.
+> "Yet I don't usually make programs, I have the expertise to do such things, for I am a responsible citizen." - Matt Almazar
