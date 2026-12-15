@@ -93,7 +93,7 @@ public class Main {
           Purchase();
           break;
       case 2:
-          // Checkup();
+          Checkup(name);
           break;
       case 3:
           Inpatient(name);
@@ -176,7 +176,41 @@ public class Main {
     purscanner.close();
   }
 
-  private static void Checkup() {
+  private static void Checkup(String patientName) {
+    Physician physician = new Physician("Clinic Physician", true);
+    Checkup checkup = new Checkup();
+
+    Scanner checkscanner = new Scanner(System.in);
+
+    System.out.println("\n--- CHECKUPS ---");
+    System.out.println("Physician: " + physician.name());
+    System.out.println("Current availability: " + (physician.isAvailable() ? "Available" : "Unavailable"));
+    System.out.println("1. Request checkup");
+    System.out.println("0. Return");
+    int choice;
+
+      System.out.print("Enter your choice: ");
+      choice = checkscanner.nextInt();
+      checkscanner.nextLine();
+
+    switch (choice) {
+        case 1:
+            if (!physician.isAvailable()) {
+              System.out.println("Checkup cannot proceed. No physician is available.");
+            }
+            else {
+              System.out.print("Enter simulated consultation result: ");
+              String result = checkscanner.nextLine();
+              checkup.result(result);
+
+              System.out.println("Checkup recorded for " + patientName + ".");
+              System.out.println("Result: " + checkup.getResult());
+            }
+            break;
+        default:
+            System.out.println("Invalid selection.");
+    }
+    checkscanner.close();
   }
 
   private static void Inpatient(String patientName) {

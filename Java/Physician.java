@@ -1,5 +1,14 @@
 public class Physician extends Person {
-    public Physician(String name, String purpose) {
-      super(name, purpose);
+    private boolean available;
+
+    public Physician(String name, boolean available) {
+      super(name, "");
+      this.available = available;
     }
+
+    public boolean isAvailable()
+    {
+      return available;
+    }
+
 }
